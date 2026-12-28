@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FunEvents.Api/FunEvents.Api.csproj" />
+  <Project Path="FunEvents.AppHost/FunEvents.AppHost.csproj" />
+  <Project Path="FunEvents.ServiceDefaults/FunEvents.ServiceDefaults.csproj" />
+</Solution>

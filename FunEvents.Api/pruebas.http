@@ -1,0 +1,9 @@
+# For more info oPOST http://localhost:PUERTO/reservas
+POST http://localhost:5066/reservas
+Content-Type: application/json
+
+{
+  "codigoEvento": "a",
+  "codigoUsuario": "USR-001",
+  "cantidad": 2
+}

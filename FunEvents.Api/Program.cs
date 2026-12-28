@@ -30,7 +30,7 @@ using (var scope = app.Services.CreateScope())
         db.Eventos.Add(new Evento
         {
             Codigo = "TEAT-001",
-            Nombre = "Concierto de prueba",
+            Nombre = "Obra de teatro de prueba",
             Fecha = new DateTime(2027, 6, 15, 20, 0, 0, DateTimeKind.Utc),
             Disponibles = 3
         });
@@ -50,12 +50,28 @@ app.MapDefaultEndpoints();
 
 app.MapPost("/reservas", (ReservaRequest peticion) =>
 {
+    var errores = new Dictionary<string, string[]>();
 
-    if (peticion.Cantidad < 1 || peticion.Cantidad > 10 || string.IsNullOrWhiteSpace(peticion.CodigoUsuario) || string.IsNullOrWhiteSpace(peticion.CodigoEvento))
+    if (peticion.Cantidad < 1 || peticion.Cantidad > 10) 
     {
-        return Results.BadRequest();
+        errores["cantidad"] = ["La cantidad debe estar entre 1 y 10."];
+    }
+    
+    if (string.IsNullOrWhiteSpace(peticion.CodigoUsuario))
+    {
+        errores["codigoUsuario"] = ["El código de usuario no puede estar vacío."];
     }
 
+    if (string.IsNullOrWhiteSpace(peticion.CodigoEvento))
+    {
+        errores["codigoEvento"] = ["El código de evento no puede estar vacío."];
+    }
+
+    if (errores.Count > 0)
+    {
+        return Results.ValidationProblem(errores);
+    }
+        
     return Results.Ok(peticion);
 });
 

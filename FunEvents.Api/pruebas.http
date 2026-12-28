@@ -1,9 +1,50 @@
-# For more info oPOST http://localhost:PUERTO/reservas
-POST http://localhost:5066/reservas
+@api = http://localhost:5066
+
+### Reserva correcta
+POST {{api}}/reservas
 Content-Type: application/json
 
 {
-  "codigoEvento": "a",
+  "codigoEvento": "CONC-001",
   "codigoUsuario": "USR-001",
   "cantidad": 2
+}
+
+### Cantidad 0 y evento vacío: 400 con dos errores
+POST {{api}}/reservas
+Content-Type: application/json
+
+{
+  "codigoEvento": "",
+  "codigoUsuario": "USR-001",
+  "cantidad": 0
+}
+
+### Cantidad 11, max son 10: 400 con un error
+POST {{api}}/reservas
+Content-Type: application/json
+
+{
+  "codigoEvento": "TEAT-001",
+  "codigoUsuario": "USR-001",
+  "cantidad": 11
+}
+
+### Todo mal: 400 con tres errores
+POST {{api}}/reservas
+Content-Type: application/json
+
+{
+  "codigoEvento": "",
+  "codigoUsuario": "",
+  "cantidad": 0
+}
+
+### Un JSON sin el campo codigoUsuario: 400 con un errores
+POST {{api}}/reservas
+Content-Type: application/json
+
+{
+  "codigoEvento": "CONC-001",
+  "cantidad": 1
 }

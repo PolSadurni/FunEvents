@@ -81,7 +81,7 @@ app.MapPost("/reservas", async ([FromHeader(Name = "Idempotency-Key")] Guid? cla
     }
 
     var resultado = await servicio.ReservarAsync(
-    peticion.CodigoEvento, peticion.CodigoUsuario, peticion.Cantidad, clave.Value);
+    peticion.CodigoEvento, peticion.CodigoUsuario, peticion.Cantidad, clave!.Value);
 
     switch (resultado.Estado)
     {

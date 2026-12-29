@@ -56,6 +56,7 @@ Se crean al arrancar:
 |---|---|
 | `FunEvents.Api` | API web: endpoint, `ReservaService` y acceso a datos |
 | `FunEvents.Cliente` | Cliente de consola, con reintentos |
+| `FunEvents.Tests` | Tests de integración con xUnit |
 | `FunEvents.AppHost` | Orquestación con Aspire: arranca PostgreSQL y la API |
 | `FunEvents.ServiceDefaults` | Configuración común de Aspire: telemetría y comprobaciones de estado |
 
@@ -84,6 +85,16 @@ Idempotency-Key: 11111111-1111-1111-1111-111111111111
 | Datos incorrectos (cantidad fuera de 1 a 10, códigos vacíos o sin clave) | 400 con un mensaje por error |
 | Evento o usuario inexistente | 404 |
 | No quedan entradas suficientes | 409 |
+
+## Tests
+
+Con Docker en marcha:
+
+```
+dotnet test FunEvents.Tests
+```
+
+Arrancan la API con un PostgreSQL real y comprueban la concurrencia, la idempotencia y la validación.
 
 ## Decisiones principales
 

@@ -1,5 +1,4 @@
-﻿using FunEvents.Api.Datos;
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 
 namespace FunEvents.Tests;
@@ -56,7 +55,7 @@ public class ReservasTests(ApiFixture api) : IClassFixture<ApiFixture>
 
         var respuesta = await ReservarAsync("CONC-001", 11, clave);
 
-        Assert.True(respuesta.StatusCode == HttpStatusCode.BadRequest);
+        Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
     }
 
     record ReservaCreada(Guid Id);

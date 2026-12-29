@@ -77,12 +77,19 @@ app.MapPost("/reservas", async (ReservaRequest peticion, ReservaService servicio
     var resultado = await servicio.ReservarAsync(
          peticion.CodigoEvento, peticion.CodigoUsuario, peticion.Cantidad);
 
-    if (resultado.Estado == EstadoReserva.NoEncontrado)
+    switch (resultado.Estado)
     {
-        return Results.Problem(resultado.Mensaje, statusCode: 404);
+        case EstadoReserva.Creada:
+            return Results.Json(resultado.Reserva, statusCode: 201);
+        case EstadoReserva.Repetida:
+            return Results.Json(resultado.Reserva, statusCode: 200);
+        case EstadoReserva.NoEncontrado:
+            return Results.Problem(resultado.Mensaje, statusCode: 404);
+        case EstadoReserva.SinEntradas:
+            return Results.Problem(resultado.Mensaje, statusCode: 409);
+        default:
+            return Results.Problem("Estado no previsto.", statusCode: 500);
     }
-
-    return Results.Ok(peticion);
 
 });
 

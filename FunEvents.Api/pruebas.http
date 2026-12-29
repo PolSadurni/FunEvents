@@ -68,3 +68,13 @@ Content-Type: application/json
   "codigoUsuario": "b",
   "cantidad": 1
 }
+
+### Un JSON con entradas excedidas para un evento: 404 con un error
+POST {{api}}/reservas
+Content-Type: application/json
+
+{
+  "codigoEvento": "TEAT-001",
+  "codigoUsuario": "USR-001",
+  "cantidad": 2
+}

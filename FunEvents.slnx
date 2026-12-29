@@ -3,4 +3,5 @@
   <Project Path="FunEvents.AppHost/FunEvents.AppHost.csproj" />
   <Project Path="FunEvents.Cliente/FunEvents.Cliente.csproj" Id="df175fe0-f07a-4c42-9a6d-7a22afd5810a" />
   <Project Path="FunEvents.ServiceDefaults/FunEvents.ServiceDefaults.csproj" />
+  <Project Path="FunEvents.Tests/FunEvents.Tests.csproj" />
 </Solution>

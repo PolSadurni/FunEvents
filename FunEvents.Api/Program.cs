@@ -1,6 +1,7 @@
 using FunEvents.Api.Datos;
-using Microsoft.EntityFrameworkCore;
 using FunEvents.Api.Servicios;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,15 +51,15 @@ using (var scope = app.Services.CreateScope())
 
 app.MapDefaultEndpoints();
 
-app.MapPost("/reservas", async (ReservaRequest peticion, ReservaService servicio) =>
+app.MapPost("/reservas", async ([FromHeader(Name = "Idempotency-Key")] Guid? clave, ReservaRequest peticion, ReservaService servicio) =>
 {
     var errores = new Dictionary<string, string[]>();
 
-    if (peticion.Cantidad < 1 || peticion.Cantidad > 10) 
+    if (peticion.Cantidad < 1 || peticion.Cantidad > 10)
     {
         errores["cantidad"] = ["La cantidad debe estar entre 1 y 10."];
     }
-    
+
     if (string.IsNullOrWhiteSpace(peticion.CodigoUsuario))
     {
         errores["codigoUsuario"] = ["El código de usuario no puede estar vacío."];
@@ -69,13 +70,18 @@ app.MapPost("/reservas", async (ReservaRequest peticion, ReservaService servicio
         errores["codigoEvento"] = ["El código de evento no puede estar vacío."];
     }
 
+    if (!clave.HasValue)
+    {
+        errores["claveIdem"] = ["La clave de idempotencia no puede estar vacía."];
+    }
+
     if (errores.Count > 0)
     {
         return Results.ValidationProblem(errores);
     }
 
     var resultado = await servicio.ReservarAsync(
-         peticion.CodigoEvento, peticion.CodigoUsuario, peticion.Cantidad);
+    peticion.CodigoEvento, peticion.CodigoUsuario, peticion.Cantidad, clave.Value);
 
     switch (resultado.Estado)
     {
@@ -90,7 +96,6 @@ app.MapPost("/reservas", async (ReservaRequest peticion, ReservaService servicio
         default:
             return Results.Problem("Estado no previsto.", statusCode: 500);
     }
-
 });
 
 app.Run();

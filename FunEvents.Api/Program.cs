@@ -1,9 +1,11 @@
 using FunEvents.Api.Datos;
 using Microsoft.EntityFrameworkCore;
+using FunEvents.Api.Servicios;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+builder.Services.AddScoped<ReservaService>();
 builder.AddNpgsqlDbContext<FunEventsDbContext>("funeventsdb");
 
 var app = builder.Build();
@@ -48,7 +50,7 @@ using (var scope = app.Services.CreateScope())
 
 app.MapDefaultEndpoints();
 
-app.MapPost("/reservas", (ReservaRequest peticion) =>
+app.MapPost("/reservas", async (ReservaRequest peticion, ReservaService servicio) =>
 {
     var errores = new Dictionary<string, string[]>();
 
@@ -71,8 +73,17 @@ app.MapPost("/reservas", (ReservaRequest peticion) =>
     {
         return Results.ValidationProblem(errores);
     }
-        
+
+    var resultado = await servicio.ReservarAsync(
+         peticion.CodigoEvento, peticion.CodigoUsuario, peticion.Cantidad);
+
+    if (resultado.Estado == EstadoReserva.NoEncontrado)
+    {
+        return Results.Problem(resultado.Mensaje, statusCode: 404);
+    }
+
     return Results.Ok(peticion);
+
 });
 
 app.Run();
